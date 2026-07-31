@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import pelerins from "../assets/pelerins.jpg";
+import logoAsb from "../assets/logo-asb.jpeg.asset.json";
+import pdg from "../assets/pdg.jpeg.asset.json";
+import pdgDecoration from "../assets/pdg-decoration.jpeg.asset.json";
 
 export const Route = createFileRoute("/a-propos")({
   head: () => ({
