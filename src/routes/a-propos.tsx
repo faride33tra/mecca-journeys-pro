@@ -109,6 +109,41 @@ function APropos() {
           </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="font-display text-3xl text-primary rule-gold">Notre direction</h2>
+        <div className="mt-10 grid gap-10 md:grid-cols-2">
+          <figure>
+            <img
+              src={pdg.url}
+              alt="Le PDG de l'Agence Soudou Baaba lors d'une rencontre officielle sur l'organisation du pèlerinage"
+              width={880}
+              height={1490}
+              loading="lazy"
+              className="w-full object-cover"
+            />
+            <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Le Président Directeur Général de l&apos;Agence Soudou Baaba, engagé depuis plus de dix
+              ans dans l&apos;organisation du Hajj et de la Omra.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src={pdgDecoration.url}
+              alt="Le PDG de l'Agence Soudou Baaba décoré par les autorités d'Arabie Saoudite"
+              width={880}
+              height={1490}
+              loading="lazy"
+              className="w-full object-cover"
+            />
+            <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Notre PDG décoré par les autorités d&apos;Arabie Saoudite, en reconnaissance de la
+              qualité de l&apos;accompagnement des pèlerins.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
     </>
+
   );
 }
