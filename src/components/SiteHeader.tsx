@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import logoAsb from "@/assets/logo-asb.jpeg.asset.json";
 
 const links = [
   { to: "/", label: "Accueil" },
