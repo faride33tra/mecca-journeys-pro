@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import pelerins from "../assets/pelerins.jpg";
+import logoAsb from "../assets/logo-asb.jpeg.asset.json";
+import pdg from "../assets/pdg.jpeg.asset.json";
+import pdgDecoration from "../assets/pdg-decoration.jpeg.asset.json";
 
 export const Route = createFileRoute("/a-propos")({
   head: () => ({
@@ -41,13 +44,26 @@ function APropos() {
   return (
     <>
       <header className="border-b border-border bg-ivory">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <p className="eyebrow">Notre agence</p>
-          <h1 className="mt-3 font-display text-4xl text-primary rule-gold md:text-5xl">
-            Soudou Baaba, au service des pèlerins
-          </h1>
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 py-16 md:flex-row md:items-center">
+          <img
+            src={logoAsb.url}
+            alt="Logo de l'Agence Soudou Baaba (ASB), spécialiste du Hajj et de la Omra"
+            width={160}
+            height={160}
+            className="h-32 w-32 object-contain md:h-40 md:w-40"
+          />
+          <div>
+            <p className="eyebrow">Notre agence</p>
+            <h1 className="mt-3 font-display text-4xl text-primary rule-gold md:text-5xl">
+              Soudou Baaba, au service des pèlerins
+            </h1>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Agence de voyage basée à Bobo-Dioulasso, près de la Place de la Femme (Burkina Faso).
+            </p>
+          </div>
         </div>
       </header>
+
 
       <section className="mx-auto grid max-w-6xl items-start gap-12 px-6 py-16 md:grid-cols-2">
         <div>
@@ -93,6 +109,41 @@ function APropos() {
           </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="font-display text-3xl text-primary rule-gold">Notre direction</h2>
+        <div className="mt-10 grid gap-10 md:grid-cols-2">
+          <figure>
+            <img
+              src={pdg.url}
+              alt="Le PDG de l'Agence Soudou Baaba lors d'une rencontre officielle sur l'organisation du pèlerinage"
+              width={880}
+              height={1490}
+              loading="lazy"
+              className="w-full object-cover"
+            />
+            <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Le Président Directeur Général de l&apos;Agence Soudou Baaba, engagé depuis plus de dix
+              ans dans l&apos;organisation du Hajj et de la Omra.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src={pdgDecoration.url}
+              alt="Le PDG de l'Agence Soudou Baaba décoré par les autorités d'Arabie Saoudite"
+              width={880}
+              height={1490}
+              loading="lazy"
+              className="w-full object-cover"
+            />
+            <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Notre PDG décoré par les autorités d&apos;Arabie Saoudite, en reconnaissance de la
+              qualité de l&apos;accompagnement des pèlerins.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
     </>
+
   );
 }

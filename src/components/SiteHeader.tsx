@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import logoAsb from "@/assets/logo-asb.jpeg.asset.json";
 
 const links = [
   { to: "/", label: "Accueil" },
@@ -16,9 +17,18 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link to="/" className="leading-tight">
-          <span className="block font-display text-2xl text-primary">Soudou Baaba</span>
-          <span className="eyebrow">Hajj &amp; Omra</span>
+        <Link to="/" className="flex items-center gap-3 leading-tight">
+          <img
+            src={logoAsb.url}
+            alt="Logo Agence Soudou Baaba"
+            width={48}
+            height={48}
+            className="h-10 w-10 object-contain md:h-12 md:w-12"
+          />
+          <span>
+            <span className="block font-display text-2xl text-primary">Soudou Baaba</span>
+            <span className="eyebrow">Hajj &amp; Omra</span>
+          </span>
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-8 md:flex">

@@ -45,7 +45,7 @@ function Contact() {
           <ul className="mt-6 space-y-5 text-sm text-muted-foreground">
             <li className="flex gap-3">
               <Phone size={18} className="mt-0.5 text-gold" />
-              <a href="tel:+221770000000">+221 77 000 00 00</a>
+              <a href="tel:+22675023388">+226 75 02 33 88</a>
             </li>
             <li className="flex gap-3">
               <Mail size={18} className="mt-0.5 text-gold" />
@@ -53,7 +53,7 @@ function Contact() {
             </li>
             <li className="flex gap-3">
               <MapPin size={18} className="mt-0.5 text-gold" />
-              <span>Avenue Cheikh Anta Diop, Dakar, Sénégal</span>
+              <span>Bobo-Dioulasso, près de la Place de la Femme, Burkina Faso</span>
             </li>
           </ul>
           <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
