@@ -73,7 +73,7 @@ function Accueil() {
               permanente.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <Link to="/tarifs" className="btn-primary bg-gold">
+              <Link to="/tarifs" className="btn-gold">
                 Voir nos formules
               </Link>
               <Link to="/contact" className="btn-outline">
@@ -177,7 +177,7 @@ function Accueil() {
             Contactez nos conseillers pour recevoir le programme détaillé et les disponibilités de la
             prochaine saison.
           </p>
-          <Link to="/contact" className="btn-primary mt-8 bg-gold">
+          <Link to="/contact" className="btn-gold mt-8">
             Demander un devis
           </Link>
         </div>
