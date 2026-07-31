@@ -44,13 +44,26 @@ function APropos() {
   return (
     <>
       <header className="border-b border-border bg-ivory">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <p className="eyebrow">Notre agence</p>
-          <h1 className="mt-3 font-display text-4xl text-primary rule-gold md:text-5xl">
-            Soudou Baaba, au service des pèlerins
-          </h1>
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 py-16 md:flex-row md:items-center">
+          <img
+            src={logoAsb.url}
+            alt="Logo de l'Agence Soudou Baaba (ASB), spécialiste du Hajj et de la Omra"
+            width={160}
+            height={160}
+            className="h-32 w-32 object-contain md:h-40 md:w-40"
+          />
+          <div>
+            <p className="eyebrow">Notre agence</p>
+            <h1 className="mt-3 font-display text-4xl text-primary rule-gold md:text-5xl">
+              Soudou Baaba, au service des pèlerins
+            </h1>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Agence de voyage basée à Bobo-Dioulasso, près de la Place de la Femme (Burkina Faso).
+            </p>
+          </div>
         </div>
       </header>
+
 
       <section className="mx-auto grid max-w-6xl items-start gap-12 px-6 py-16 md:grid-cols-2">
         <div>
