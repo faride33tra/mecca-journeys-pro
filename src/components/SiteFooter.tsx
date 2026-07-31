@@ -37,12 +37,12 @@ export function SiteFooter() {
           <h2 className="text-sm font-semibold text-primary">Contact</h2>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>
-              <a href="tel:+221770000000">+221 77 000 00 00</a>
+              <a href="tel:+22675023388">+226 75 02 33 88</a>
             </li>
             <li>
               <a href="mailto:contact@soudoubaaba.com">contact@soudoubaaba.com</a>
             </li>
-            <li>Dakar, Sénégal</li>
+            <li>Bobo-Dioulasso, près de la Place de la Femme — Burkina Faso</li>
           </ul>
         </div>
       </div>
