@@ -19,7 +19,7 @@ export function SiteFooter() {
               <Link to="/">Accueil</Link>
             </li>
             <li>
-              <Link to="/actualites">Actualités</Link>
+              <Link to="/actualites">Galerie</Link>
             </li>
             <li>
               <Link to="/a-propos">À propos</Link>
@@ -37,10 +37,13 @@ export function SiteFooter() {
           <h2 className="text-sm font-semibold text-primary">Contact</h2>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>
-              <a href="tel:+22675023388">+226 75 02 33 88</a>
+              <a href="tel:+22652858882">+226 52 85 88 82</a>
             </li>
             <li>
-              <a href="mailto:contact@soudoubaaba.com">contact@soudoubaaba.com</a>
+              <a href="tel:+22670337640">+226 70 33 76 40</a>
+            </li>
+            <li>
+              <a href="mailto:diallomaliki41@gmail.com">diallomaliki41@gmail.com</a>
             </li>
             <li>Bobo-Dioulasso, près de la Place de la Femme — Burkina Faso</li>
           </ul>

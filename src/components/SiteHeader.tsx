@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import logoAsb from "@/assets/logo-asb.jpeg.asset.json";
+import logoAsb from "@/assets/logo.jpeg";
 
 const links = [
   { to: "/", label: "Accueil" },
-  { to: "/actualites", label: "Actualités" },
+  { to: "/actualites", label: "Galerie" },
   { to: "/a-propos", label: "À propos" },
   { to: "/tarifs", label: "Tarifs" },
   { to: "/contact", label: "Contact" },
@@ -19,7 +19,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link to="/" className="flex items-center gap-3 leading-tight">
           <img
-            src={logoAsb.url}
+            src={logoAsb}
             alt="Logo Agence Soudou Baaba"
             width={48}
             height={48}

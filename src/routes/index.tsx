@@ -3,6 +3,10 @@ import { Plane, ShieldCheck, BookOpen, Hotel } from "lucide-react";
 import hero from "../assets/hero-mecque.jpg";
 import medine from "../assets/medine.jpg";
 import pelerins from "../assets/pelerins.jpg";
+import presentationVideo from "../assets/presentation.mp4";
+import accueilImage from "../assets/accueil1.png";
+
+const SITE_URL = "https://soudou-baaba.com.bf";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -11,17 +15,28 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Agence de voyage spécialisée pèlerinage : Hajj et Omra à La Mecque et Médine. Vols, hôtels proches du Haram, visas et encadrement religieux avec Soudou Baaba.",
+          "Agence de voyage spécialisée en pèlerinage : Hajj et Omra à La Mecque et Médine. Vols, hôtels proches du Haram, visas et encadrement religieux avec Soudou Baaba.",
       },
+      {
+        name: "keywords",
+        content:
+          "Agence Soudou Baaba, Hajj Burkina Faso, Omra Burkina Faso, voyage à La Mecque, agence de pèlerinage, billetterie Burkina Faso",
+      },
+      { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Soudou Baaba — Voyages de pèlerinage à La Mecque" },
       {
         property: "og:description",
         content:
           "Hajj et Omra organisés de A à Z : vols, hôtels près de la Grande Mosquée, accompagnement spirituel.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "twitter:title", content: "Soudou Baaba — Agence de voyage Hajj & Omra" },
+      {
+        property: "twitter:description",
+        content: "Préparez votre Hajj ou votre Omra avec Soudou Baaba : billetterie, hébergement et accompagnement complet.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }, { rel: "preload", href: hero, as: "image" }],
   }),
   component: Accueil,
 });
@@ -58,6 +73,9 @@ function Accueil() {
           alt="La Kaaba et la Grande Mosquée de La Mecque au crépuscule, entourée de pèlerins"
           width={1920}
           height={1088}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           className="h-[78vh] w-full object-cover"
         />
         <div className="absolute inset-0 bg-primary/70" />
@@ -85,6 +103,43 @@ function Accueil() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+            <video
+              controls
+              preload="metadata"
+              playsInline
+              className="h-full w-full object-cover"
+              poster={accueilImage}
+              aria-label="Vidéo de présentation de Soudou Baaba"
+            >
+              <source src={presentationVideo} type="video/mp4" />
+            </video>
+          </div>
+          <div className="rounded-3xl border border-border bg-ivory p-8">
+            <p className="eyebrow">Présentation de l’agence</p>
+            <h2 className="mt-3 font-display text-3xl text-primary md:text-4xl">
+              Un accompagnement humain, sérieux et rassurant
+            </h2>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Nous mettons à votre disposition une organisation claire, des conseils pratiques et un
+              encadrement de qualité pour vivre votre pèlerinage avec paix et confiance.
+            </p>
+            <img
+              src={accueilImage}
+              alt="Visuel de présentation de l’agence Soudou Baaba"
+              loading="lazy"
+              className="mt-6 h-48 w-full rounded-2xl object-cover"
+            />
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Chaque voyage est planifié avec attention, pour que vous puissiez vous concentrer sur
+              l’essentiel.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-8">
         <p className="eyebrow">Nos prestations</p>
         <h2 className="mt-3 font-display text-3xl text-primary rule-gold md:text-4xl">
           Un pèlerinage encadré de bout en bout

@@ -1,8 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import pelerins from "../assets/pelerins.jpg";
-import logoAsb from "../assets/logo-asb.jpeg.asset.json";
-import pdg from "../assets/pdg.jpeg.asset.json";
-import pdgDecoration from "../assets/pdg-decoration.jpeg.asset.json";
+import logoAsb from "../assets/logo.jpeg";
+import dir1 from "../assets/dir1.jpeg";
+import dir2 from "../assets/dir2.jpeg";
+import dir3 from "../assets/dir3.png";
+
+const SITE_URL = "https://soudou-baaba.com.bf";
 
 export const Route = createFileRoute("/a-propos")({
   head: () => ({
@@ -13,14 +16,24 @@ export const Route = createFileRoute("/a-propos")({
         content:
           "Découvrez Soudou Baaba : agence de voyage dédiée au Hajj et à la Omra, son équipe, ses valeurs et sa méthode d'organisation des pèlerinages à La Mecque.",
       },
+      {
+        name: "keywords",
+        content: "Soudou Baaba, agence de pèlerinage, Hajj Burkina Faso, Omra Burkina Faso, voyage à La Mecque",
+      },
+      { name: "robots", content: "index, follow" },
       { property: "og:title", content: "À propos — Soudou Baaba" },
       {
         property: "og:description",
         content: "Une agence spécialisée dans le pèlerinage, l'accompagnement et la transparence.",
       },
-      { property: "og:url", content: "/a-propos" },
+      { property: "og:url", content: `${SITE_URL}/a-propos` },
+      { property: "twitter:title", content: "À propos — Soudou Baaba" },
+      {
+        property: "twitter:description",
+        content: "Découvrez l’histoire, les valeurs et l’équipe de Soudou Baaba, agence de pèlerinage à La Mecque.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/a-propos" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/a-propos` }],
   }),
   component: APropos,
 });
@@ -40,13 +53,28 @@ const valeurs = [
   },
 ];
 
+const direction = [
+  {
+    src: dir1,
+    alt: "Membre de la direction de l’agence Soudou Baaba",
+  },
+  {
+    src: dir2,
+    alt: "Membre de la direction de l’agence Soudou Baaba",
+  },
+  {
+    src: dir3,
+    alt: "Membre de la direction de l’agence Soudou Baaba",
+  },
+] as const;
+
 function APropos() {
   return (
     <>
       <header className="border-b border-border bg-ivory">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 py-16 md:flex-row md:items-center">
           <img
-            src={logoAsb.url}
+            src={logoAsb}
             alt="Logo de l'Agence Soudou Baaba (ASB), spécialiste du Hajj et de la Omra"
             width={160}
             height={160}
@@ -112,35 +140,19 @@ function APropos() {
 
       <section className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="font-display text-3xl text-primary rule-gold">Notre direction</h2>
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
-          <figure>
-            <img
-              src={pdg.url}
-              alt="Le PDG de l'Agence Soudou Baaba lors d'une rencontre officielle sur l'organisation du pèlerinage"
-              width={880}
-              height={1490}
-              loading="lazy"
-              className="w-full object-cover"
-            />
-            <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Le Président Directeur Général de l&apos;Agence Soudou Baaba, engagé depuis plus de dix
-              ans dans l&apos;organisation du Hajj et de la Omra.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src={pdgDecoration.url}
-              alt="Le PDG de l'Agence Soudou Baaba décoré par les autorités d'Arabie Saoudite"
-              width={880}
-              height={1490}
-              loading="lazy"
-              className="w-full object-cover"
-            />
-            <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Notre PDG décoré par les autorités d&apos;Arabie Saoudite, en reconnaissance de la
-              qualité de l&apos;accompagnement des pèlerins.
-            </figcaption>
-          </figure>
+        <div className="mt-10 grid gap-10 md:grid-cols-2 xl:grid-cols-3">
+          {direction.map((member) => (
+            <figure key={member.alt}>
+              <img
+                src={member.src}
+                alt={member.alt}
+                width={880}
+                height={1490}
+                loading="lazy"
+                className="h-80 w-full object-cover"
+              />
+            </figure>
+          ))}
         </div>
       </section>
     </>

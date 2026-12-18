@@ -14,6 +14,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 
+const SITE_URL = "https://soudou-baaba.com.bf";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -72,18 +74,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Soudou Baaba — Agence de voyage Hajj & Omra à La Mecque" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#f6efe3" },
+      { name: "color-scheme", content: "light only" },
+      { httpEquiv: "content-language", content: "fr" },
+      { name: "google-site-verification", content: "fChrAlPD0Z2j0wj3EHy-RpkovURne0IdRtrgB0DjZXA" },
       {
-        name: "description",
+        name: "keywords",
         content:
-          "Soudou Baaba organise vos voyages de pèlerinage à La Mecque et Médine : Hajj, Omra, vols, hôtels et encadrement religieux.",
+          "agence Soudou Baaba, Hajj Burkina Faso, Omra Burkina Faso, voyage à La Mecque, billets d’avion Burkina Faso, location de véhicules Burkina Faso",
       },
       { name: "author", content: "Soudou Baaba" },
+      { name: "robots", content: "index, follow" },
       { property: "og:site_name", content: "Soudou Baaba" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_FR" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: `${SITE_URL}/og-image.svg` },
+      { property: "og:image:alt", content: "Soudou Baaba — Hajj et Omra à La Mecque" },
+      { property: "twitter:card", content: "summary_large_image" },
+      { property: "twitter:image", content: `${SITE_URL}/og-image.svg` },
+      { property: "twitter:image:alt", content: "Soudou Baaba — Hajj et Omra à La Mecque" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -104,15 +114,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Soudou Baaba",
           description:
             "Agence de voyage spécialisée dans les pèlerinages à La Mecque : Hajj, Omra et voyages spirituels.",
+          url: SITE_URL,
           areaServed: ["La Mecque", "Médine", "Arabie Saoudite", "Burkina Faso", "France"],
           knowsLanguage: ["fr", "ar"],
           telephone: "+22675023388",
-          email: "contact@soudoubaaba.com",
+          email: "contact@soudou-baaba.com.bf",
           address: {
             "@type": "PostalAddress",
             streetAddress: "Près de la Place de la Femme",
             addressLocality: "Bobo-Dioulasso",
             addressCountry: "BF",
+          },
+          sameAs: ["https://www.facebook.com/", "https://www.instagram.com/"],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Soudou Baaba",
+          url: SITE_URL,
+          potentialAction: {
+            "@type": "SearchAction",
+            target: `${SITE_URL}/?s={search_term_string}`,
+            "query-input": "required name=search_term_string",
           },
         }),
       },
@@ -143,9 +169,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
+      >
+        Aller au contenu
+      </a>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           {/* Required: nested routes render here. */}
           <Outlet />
         </main>
